@@ -9,6 +9,9 @@ import { adminCategoryRoutes, publicCategoryRoutes } from './routes/category.rou
 import { errorHandler, notFound } from './middleware/errors.js';
 
 const app = express();
+// Behind a hosting proxy (Render sets RENDER), use the visitor's IP for rate limits instead of the proxy's.
+const proxyHops = process.env.TRUST_PROXY ?? (process.env.RENDER ? '1' : '');
+if (proxyHops) app.set('trust proxy', Number(proxyHops));
 app.use(helmet());
 app.use(cors({ origin: process.env.FRONTEND_ORIGIN || 'http://localhost:5173' }));
 app.use(express.json({ limit: '1mb' }));
