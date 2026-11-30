@@ -14,7 +14,8 @@ This repository includes both applications. The previous standalone frontend and
 
 - **Website:** https://ahmedyassinetifour.github.io/final-shop/
 - **API:** https://fanuna-api.onrender.com/api (health check: `/api/health`)
-- **Demo login:** `admin@test.com` / `Admin2026@` (opens the control panel)
+- **Control panel:** https://ahmedyassinetifour.github.io/final-shop/cpanel/products
+- **Demo login:** `admin@test.com` / `Admin2026@`
 
 The API runs on Render's free plan and sleeps after about 15 minutes without traffic, so the first request after a pause can take 30–60 seconds.
 
