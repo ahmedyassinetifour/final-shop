@@ -10,6 +10,19 @@ A full-stack handmade-products store combining the existing Fanuna React storefr
 
 This repository includes both applications. The previous standalone frontend and backend projects are kept separately. The backend is reused with separate rate-limit allowances for the storefront and authenticated control panel.
 
+## Live demo
+
+- **Website:** https://ahmedyassinetifour.github.io/final-shop/
+- **API:** https://fanuna-api.onrender.com/api (health check: `/api/health`)
+- **Demo login:** `admin@test.com` / `Admin2026@` (opens the control panel)
+
+The API runs on Render's free plan and sleeps after about 15 minutes without traffic, so the first request after a pause can take 30–60 seconds.
+
+## Deployment
+
+- **API (Render):** `render.yaml` defines the `fanuna-api` web service (root `backend`, `npm ci`, `npm start`, health check `/api/health`). Set `MONGODB_URI`, `FRONTEND_ORIGIN`, and `GOOGLE_CLIENT_ID` in Render; `JWT_SECRET` is generated. `FRONTEND_ORIGIN` accepts comma-separated origins, for example `https://ahmedyassinetifour.github.io,http://localhost:5173`. MongoDB Atlas Network Access must allow `0.0.0.0/0` because Render has no fixed outbound IP.
+- **Website (GitHub Pages):** `.github/workflows/pages.yml` builds `frontend` on every push to `main` and publishes it under `/final-shop/`. In the repository settings, set **Pages → Source** to **GitHub Actions**. Production builds use the Render API; local development (`npm run dev:frontend`) uses `http://localhost:3000/api`. `VITE_API_URL` overrides either.
+
 ## Technologies
 
 - React 18, TypeScript/TSX, Vite, Tailwind CSS, and Lucide React

@@ -13,7 +13,8 @@ const app = express();
 const proxyHops = process.env.TRUST_PROXY ?? (process.env.RENDER ? '1' : '');
 if (proxyHops) app.set('trust proxy', Number(proxyHops));
 app.use(helmet());
-app.use(cors({ origin: process.env.FRONTEND_ORIGIN || 'http://localhost:5173' }));
+// FRONTEND_ORIGIN may list several comma-separated origins (e.g. local dev and GitHub Pages).
+app.use(cors({ origin: (process.env.FRONTEND_ORIGIN || 'http://localhost:5173').split(',').map((origin) => origin.trim()).filter(Boolean) }));
 app.use(express.json({ limit: '1mb' }));
 const storefrontLimit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 100, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Too many store requests. Please wait before trying again.' } });
 const panelLimit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 600, standardHeaders: 'draft-7', legacyHeaders: false, keyGenerator: (req) => req.panelRateUser, message: { error: 'Too many control panel requests. Please wait before trying again.' } });

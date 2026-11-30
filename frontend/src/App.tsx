@@ -21,17 +21,21 @@ import { sessionExpiry, signedOut } from './store/authSlice';
 const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
 
+// The app can be served from a sub-folder (GitHub Pages uses /final-shop/); routes stay root-relative inside it.
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+const currentPath = () => window.location.pathname.slice(basePath.length) || '/';
+
 function usePath() {
-  const [path, setPath] = useState(window.location.pathname);
+  const [path, setPath] = useState(currentPath);
   useEffect(() => {
-    const onPop = () => setPath(window.location.pathname);
+    const onPop = () => setPath(currentPath());
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
   return {
     path,
     go: (next: string) => {
-      window.history.pushState({}, '', next);
+      window.history.pushState({}, '', basePath + next);
       setPath(next);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
@@ -43,7 +47,7 @@ export function App() {
   const dispatch = useDispatch<AppDispatch>();
   const session = useSelector((state: RootState) => state.auth.session);
   const [loading, setLoading] = useState(true);
-  const [startupLoading, setStartupLoading] = useState(() => !/^\/(cpanel|login|signup)(\/|$)/.test(window.location.pathname));
+  const [startupLoading, setStartupLoading] = useState(() => !/^\/(cpanel|login|signup)(\/|$)/.test(currentPath()));
   const [catalogError, setCatalogError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
   const catalogSnapshot = useRef({ loadedAt: 0, reloadKey: -1 });

@@ -1,6 +1,7 @@
 import type { Product } from '../types';
 
-const baseUrl = (import.meta.env.VITE_API_URL || 'http://localhost:3000/api').replace(/\/$/, '');
+// Local development uses the local API; production builds use the hosted Render API unless VITE_API_URL overrides it.
+const baseUrl = (import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:3000/api' : 'https://fanuna-api.onrender.com/api')).replace(/\/$/, '');
 export class ApiError extends Error {
   constructor(message: string, public status: number) { super(message); }
 }
